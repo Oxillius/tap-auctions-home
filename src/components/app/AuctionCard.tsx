@@ -4,11 +4,11 @@ import target from "../../assets/giftcards/target.jpg";
 import apple from "../../assets/giftcards/apple.jpg";
 import netflix from "../../assets/giftcards/netflix.jpg";
 import doordash from "../../assets/giftcards/doordash.jpg";
-import { Clock3, Flame, Heart } from "lucide-react";
+import { Flame, Heart } from "lucide-react";
 import { Button } from "../ui/button";
 
 export const PHOTOS: Record<string, string> = { Amazon: amazon, Starbucks: starbucks, Target: target, Apple: apple, Netflix: netflix, DoorDash: doordash };
-import { formatCountdown } from "../../lib/countdown";
+import { formatCountdown, isFinalMinute } from "../../lib/countdown";
 import { statusOf, BID_COST, type Auction } from "../../lib/bidding";
 import { ME, useAuctions } from "./AuctionStore";
 
@@ -56,13 +56,12 @@ export function AuctionCard({ a, now, showBid = true }: { a: Auction; now: numbe
           <p className="font-display text-[26px] font-bold leading-tight tabular-nums text-auction-price">${a.price.toFixed(2)}</p>
           <span className="text-sm font-bold tabular-nums text-muted-foreground line-through" aria-label={`Gift card value: $${a.value}`}>${a.value % 1 === 0 ? a.value.toFixed(0) : a.value.toFixed(2)}</span>
         </div>
-        <div
-          className={`mt-3 flex h-9 items-center justify-center gap-2.5 rounded-full px-1.5 ${ended ? "bg-muted text-muted-foreground" : "bg-auction-hot text-auction-photo-foreground"}`}
+        <p
+          className={`mt-1 min-h-5 text-sm font-semibold leading-5 tabular-nums ${!ended && isFinalMinute(timerMs) ? "text-auction-hot" : "text-muted-foreground"}`}
           aria-label={ended ? "Auction ended" : timerLabel}
         >
-          <Clock3 className="size-4 shrink-0" strokeWidth={2.5} aria-hidden />
-          <p className="whitespace-nowrap font-mono text-[11px] font-bold leading-tight tabular-nums">{ended ? "Auction Ended" : timerText}</p>
-        </div>
+          {ended ? "Auction Ended" : `${timerText} left`}
+        </p>
         {leading && !upcoming && <p className="mt-2 text-xs font-semibold text-primary">{ended ? "You won this!" : "You're the top bidder"}</p>}
         {showBid && <Button
           type="button"
