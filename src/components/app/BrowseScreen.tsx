@@ -4,9 +4,9 @@ import { statusOf, type Auction, type AuctionStatus } from "../../lib/bidding";
 import { useAuctions } from "./AuctionStore";
 import { AuctionCard } from "./AuctionCard";
 
-const CATEGORIES = ["All", "Shopping", "Food & Drink", "Entertainment", "Tech"] as const;
-const MAIN = ["All", "Shopping", "Food & Drink", "Entertainment"] as const;
-const MORE = ["Tech"] as const;
+const CATEGORIES = ["All", "Gift Cards", "Electronics", "Gaming", "Home & Kitchen", "Tools", "Bids"] as const;
+const MAIN = ["All", "Gift Cards", "Electronics", "Gaming"] as const;
+const MORE = ["Home & Kitchen", "Tools", "Bids"] as const;
 const STATUSES: Array<{ label: string; value: AuctionStatus | "all" }> = [
   { label: "All", value: "all" },
   { label: "Live", value: "live" },

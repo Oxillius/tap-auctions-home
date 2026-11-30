@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { placeBid, type Auction } from "../lib/bidding";
 
-const base: Auction = { id: "1", brand: "A", category: "Shopping", name: "x", value: 50, price: 1.5, startsAt: 0, endsAt: 100_000, lastBidder: null };
+const base: Auction = { id: "1", brand: "A", category: "Gift Cards", name: "x", value: 50, price: 1.5, startsAt: 0, endsAt: 100_000, lastBidder: null };
 
 describe("placeBid", () => {
   it("costs 1 point and raises price by 1 cent", () => {

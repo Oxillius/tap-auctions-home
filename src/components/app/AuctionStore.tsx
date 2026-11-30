@@ -6,12 +6,12 @@ export const ME = "you";
 
 // Sample auctions; offsets (seconds) from page load.
 const SAMPLE: Array<Omit<Auction, "startsAt" | "endsAt" | "lastBidder"> & { start: number; end: number }> = [
-  { id: "1", brand: "Amazon", category: "Shopping", name: "$50 Amazon Gift Card", value: 50, price: 3.42, start: -3600, end: 45 },
-  { id: "2", brand: "Starbucks", category: "Food & Drink", name: "$25 Starbucks Card", value: 25, price: 1.18, start: -900, end: 8 },
-  { id: "3", brand: "Target", category: "Shopping", name: "$100 Target Gift Card", value: 100, price: 7.6, start: -7200, end: 3 * 3600 + 125 },
-  { id: "4", brand: "Apple", category: "Tech", name: "$100 Apple Gift Card", value: 100, price: 12.04, start: -60, end: 2 * 86400 + 4 * 3600 + 300 },
-  { id: "5", brand: "Netflix", category: "Entertainment", name: "$30 Netflix Card", value: 30, price: 0, start: 2 * 3600 + 900, end: 5 * 3600 },
-  { id: "6", brand: "DoorDash", category: "Food & Drink", name: "$40 DoorDash Card", value: 40, price: 0, start: 86400 + 6 * 3600, end: 2 * 86400 },
+  { id: "1", brand: "Amazon", category: "Gift Cards", name: "$50 Amazon Gift Card", value: 50, price: 3.42, start: -3600, end: 45 },
+  { id: "2", brand: "Starbucks", category: "Gift Cards", name: "$25 Starbucks Card", value: 25, price: 1.18, start: -900, end: 8 },
+  { id: "3", brand: "Target", category: "Gift Cards", name: "$100 Target Gift Card", value: 100, price: 7.6, start: -7200, end: 3 * 3600 + 125 },
+  { id: "4", brand: "Apple", category: "Gift Cards", name: "$100 Apple Gift Card", value: 100, price: 12.04, start: -60, end: 2 * 86400 + 4 * 3600 + 300 },
+  { id: "5", brand: "Netflix", category: "Gift Cards", name: "$30 Netflix Card", value: 30, price: 0, start: 2 * 3600 + 900, end: 5 * 3600 },
+  { id: "6", brand: "DoorDash", category: "Gift Cards", name: "$40 DoorDash Card", value: 40, price: 0, start: 86400 + 6 * 3600, end: 2 * 86400 },
 ];
 
 export type BidRecord = { auctionId: string; price: number; at: number };
