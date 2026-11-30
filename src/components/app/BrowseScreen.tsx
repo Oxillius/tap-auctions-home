@@ -63,16 +63,38 @@ export function BrowseScreen() {
         <div className="relative mt-4">
           <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label="Category">
             {MAIN.map((c) => (
-              <Chip key={c} active={cat === c} onClick={() => { setCat(c); setShowMore(false); }}>{c}</Chip>
+              <Chip
+                key={c}
+                active={cat === c}
+                onClick={() => {
+                  setCat(c);
+                  setShowMore(false);
+                }}
+              >
+                {c}
+              </Chip>
             ))}
             <Chip active={MORE.includes(cat as (typeof MORE)[number])} onClick={() => setShowMore((v) => !v)}>
-              <span className="inline-flex items-center gap-1">{MORE.includes(cat as (typeof MORE)[number]) ? cat : "More"} <ChevronDown className="size-4" aria-hidden /></span>
+              <span className="inline-flex items-center gap-1">
+                {MORE.includes(cat as (typeof MORE)[number]) ? cat : "More"}{" "}
+                <ChevronDown className="size-4" aria-hidden />
+              </span>
             </Chip>
           </div>
           {showMore && (
             <div className="absolute right-0 top-full z-20 mt-1 min-w-40 rounded-2xl border border-border bg-card p-1.5 shadow-lg">
               {MORE.map((c) => (
-                <button key={c} type="button" onClick={() => { setCat(c); setShowMore(false); }} className={`block w-full rounded-xl px-3 py-2 text-left text-sm font-semibold ${cat === c ? "bg-muted" : ""}`}>{c}</button>
+                <button
+                  key={c}
+                  type="button"
+                  onClick={() => {
+                    setCat(c);
+                    setShowMore(false);
+                  }}
+                  className={`block w-full rounded-xl px-3 py-2 text-left text-sm font-semibold ${cat === c ? "bg-muted" : ""}`}
+                >
+                  {c}
+                </button>
               ))}
             </div>
           )}
@@ -81,7 +103,9 @@ export function BrowseScreen() {
         {showFilters && (
           <div className="-mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label="Status">
             {STATUSES.map((s) => (
-              <Chip key={s.value} small active={st === s.value} onClick={() => setSt(s.value)}>{s.label}</Chip>
+              <Chip key={s.value} small active={st === s.value} onClick={() => setSt(s.value)}>
+                {s.label}
+              </Chip>
             ))}
           </div>
         )}
@@ -101,7 +125,17 @@ export function BrowseScreen() {
   );
 }
 
-function Chip({ active, small, onClick, children }: { active: boolean; small?: boolean; onClick: () => void; children: React.ReactNode }) {
+function Chip({
+  active,
+  small,
+  onClick,
+  children,
+}: {
+  active: boolean;
+  small?: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
   return (
     <button
       type="button"
@@ -114,9 +148,25 @@ function Chip({ active, small, onClick, children }: { active: boolean; small?: b
   );
 }
 
-function IconBtn({ label, active, onClick, children }: { label: string; active: boolean; onClick: () => void; children: React.ReactNode }) {
+function IconBtn({
+  label,
+  active,
+  onClick,
+  children,
+}: {
+  label: string;
+  active: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
   return (
-    <button type="button" aria-label={label} aria-pressed={active} onClick={onClick} className={`grid size-12 place-items-center rounded-xl border shadow-xs ${active ? "border-foreground bg-foreground text-background" : "border-border bg-card text-foreground"}`}>
+    <button
+      type="button"
+      aria-label={label}
+      aria-pressed={active}
+      onClick={onClick}
+      className={`grid size-12 place-items-center rounded-x2 border shadow-xs ${active ? "border-foreground bg-foreground text-background" : "border-border bg-card text-foreground"}`}
+    >
       {children}
     </button>
   );
