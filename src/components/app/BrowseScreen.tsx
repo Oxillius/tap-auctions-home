@@ -1,10 +1,12 @@
 import { useState } from "react";
-import { Search } from "lucide-react";
+import { ChevronDown, Search, SlidersHorizontal } from "lucide-react";
 import { statusOf, type Auction, type AuctionStatus } from "../../lib/bidding";
 import { useAuctions } from "./AuctionStore";
 import { AuctionCard } from "./AuctionCard";
 
 const CATEGORIES = ["All", "Shopping", "Food & Drink", "Entertainment", "Tech"] as const;
+const MAIN = ["All", "Shopping", "Food & Drink", "Entertainment"] as const;
+const MORE = ["Tech"] as const;
 const STATUSES: Array<{ label: string; value: AuctionStatus | "all" }> = [
   { label: "All", value: "all" },
   { label: "Live", value: "live" },
@@ -13,7 +15,10 @@ const STATUSES: Array<{ label: string; value: AuctionStatus | "all" }> = [
 ];
 
 export function BrowseScreen() {
-  const { now, auctions, points } = useAuctions();
+  const { now, auctions } = useAuctions();
+  const [showSearch, setShowSearch] = useState(false);
+  const [showFilters, setShowFilters] = useState(false);
+  const [showMore, setShowMore] = useState(false);
   const [cat, setCat] = useState<(typeof CATEGORIES)[number]>("All");
   const [st, setSt] = useState<AuctionStatus | "all">("all");
   const [query, setQuery] = useState("");
@@ -27,43 +32,59 @@ export function BrowseScreen() {
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-md flex-col bg-background">
-      <header className="sticky top-0 z-10 mb-3 border-b border-border bg-background/95 px-4 pb-3 pt-[max(env(safe-area-inset-top),1rem)] backdrop-blur">
+      <header className="sticky top-0 z-10 mb-3 bg-background/95 px-4 pb-3 pt-[max(env(safe-area-inset-top),1rem)] backdrop-blur">
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
-          <h1 className="truncate font-display text-2xl font-bold tracking-tight text-foreground">Browse</h1>
-          <span className="shrink-0 text-base font-bold tabular-nums text-foreground">{points} pts</span>
+          <h1 className="truncate font-display text-4xl font-extrabold tracking-tight text-foreground">Browse</h1>
+          <div className="flex shrink-0 gap-2.5">
+            <IconBtn label="Search" active={showSearch} onClick={() => setShowSearch((v) => !v)}>
+              <Search className="size-5" strokeWidth={2} aria-hidden />
+            </IconBtn>
+            <IconBtn label="Filters" active={showFilters} onClick={() => setShowFilters((v) => !v)}>
+              <SlidersHorizontal className="size-5" strokeWidth={2} aria-hidden />
+            </IconBtn>
+          </div>
         </div>
 
-        <label className="mt-3 flex items-center gap-2.5 rounded-xl border border-input bg-card px-3.5 py-2.5 focus-within:ring-2 focus-within:ring-ring">
-          <Search className="size-4 shrink-0 text-muted-foreground" aria-hidden />
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search gift cards"
-            aria-label="Search gift cards"
-            className="w-full min-w-0 bg-transparent text-base text-foreground outline-hidden placeholder:text-muted-foreground"
-          />
-        </label>
+        {showSearch && (
+          <label className="mt-3 flex items-center gap-2.5 rounded-2xl border border-border bg-card px-3.5 py-2.5 focus-within:ring-2 focus-within:ring-ring">
+            <Search className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+            <input
+              type="search"
+              autoFocus
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search gift cards"
+              aria-label="Search gift cards"
+              className="w-full min-w-0 bg-transparent text-base text-foreground outline-hidden placeholder:text-muted-foreground"
+            />
+          </label>
+        )}
 
-        <div
-          className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1"
-          role="group"
-          aria-label="Category"
-        >
-          {CATEGORIES.map((c) => (
-            <Chip key={c} active={cat === c} onClick={() => setCat(c)}>{c}</Chip>
-          ))}
+        <div className="relative mt-4">
+          <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label="Category">
+            {MAIN.map((c) => (
+              <Chip key={c} active={cat === c} onClick={() => { setCat(c); setShowMore(false); }}>{c}</Chip>
+            ))}
+            <Chip active={MORE.includes(cat as (typeof MORE)[number])} onClick={() => setShowMore((v) => !v)}>
+              <span className="inline-flex items-center gap-1">{MORE.includes(cat as (typeof MORE)[number]) ? cat : "More"} <ChevronDown className="size-4" aria-hidden /></span>
+            </Chip>
+          </div>
+          {showMore && (
+            <div className="absolute right-0 top-full z-20 mt-1 min-w-40 rounded-2xl border border-border bg-card p-1.5 shadow-lg">
+              {MORE.map((c) => (
+                <button key={c} type="button" onClick={() => { setCat(c); setShowMore(false); }} className={`block w-full rounded-xl px-3 py-2 text-left text-sm font-semibold ${cat === c ? "bg-muted" : ""}`}>{c}</button>
+              ))}
+            </div>
+          )}
         </div>
 
-        <div
-          className="-mx-4 mt-1 flex gap-2 overflow-x-auto px-4 pb-1"
-          role="group"
-          aria-label="Status"
-        >
-          {STATUSES.map((s) => (
-            <Chip key={s.value} small active={st === s.value} onClick={() => setSt(s.value)}>{s.label}</Chip>
-          ))}
-        </div>
+        {showFilters && (
+          <div className="-mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label="Status">
+            {STATUSES.map((s) => (
+              <Chip key={s.value} small active={st === s.value} onClick={() => setSt(s.value)}>{s.label}</Chip>
+            ))}
+          </div>
+        )}
       </header>
 
       <main className="flex-1 px-4 pb-[calc(5rem+env(safe-area-inset-bottom))]">
@@ -86,8 +107,16 @@ function Chip({ active, small, onClick, children }: { active: boolean; small?: b
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={`shrink-0 rounded-full border font-semibold ${small ? "px-3 py-1 text-xs" : "px-4 py-1.5 text-sm"} ${active ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-foreground"}`}
+      className={`shrink-0 rounded-full border font-semibold ${small ? "px-3 py-1 text-xs" : "px-5 py-2.5 text-[15px]"} ${active ? "border-foreground bg-foreground text-background" : "border-border bg-card text-foreground"}`}
     >
+      {children}
+    </button>
+  );
+}
+
+function IconBtn({ label, active, onClick, children }: { label: string; active: boolean; onClick: () => void; children: React.ReactNode }) {
+  return (
+    <button type="button" aria-label={label} aria-pressed={active} onClick={onClick} className={`grid size-12 place-items-center rounded-2xl border shadow-xs ${active ? "border-foreground bg-foreground text-background" : "border-border bg-card text-foreground"}`}>
       {children}
     </button>
   );
