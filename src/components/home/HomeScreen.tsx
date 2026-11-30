@@ -44,7 +44,7 @@ export function HomeScreen() {
           <p className="py-12 text-center text-muted-foreground">No auctions match “{query}”.</p>
         )}
         <div className="grid grid-cols-2 gap-3 pt-1">
-          {now !== null && filtered.map((a) => <AuctionCard key={a.id} a={a} now={now} />)}
+          {now !== null && filtered.map((a) => <AuctionCard key={a.id} a={a} now={now} showBid={false} />)}
         </div>
       </main>
 

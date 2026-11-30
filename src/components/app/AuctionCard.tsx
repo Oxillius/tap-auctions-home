@@ -2,7 +2,7 @@ import { formatCountdown, isFinalMinute } from "../../lib/countdown";
 import { statusOf, BID_COST, type Auction } from "../../lib/bidding";
 import { ME, useAuctions } from "./AuctionStore";
 
-export function AuctionCard({ a, now }: { a: Auction; now: number }) {
+export function AuctionCard({ a, now, showBid = true }: { a: Auction; now: number; showBid?: boolean }) {
   const { bid } = useAuctions();
   const status = statusOf(a, now);
   const upcoming = status === "upcoming";
@@ -31,14 +31,14 @@ export function AuctionCard({ a, now }: { a: Auction; now: number }) {
         </p>
         {leading && !upcoming && <p className="text-xs font-semibold text-primary">{ended ? "You won this!" : "You're the top bidder"}</p>}
       </div>
-      <button
+      {showBid && <button
         type="button"
         disabled={ended || upcoming}
         onClick={() => bid(a.id)}
         className="mt-3 rounded-full bg-primary py-2 text-sm font-bold text-primary-foreground active:scale-95 disabled:bg-muted disabled:text-muted-foreground"
       >
         {upcoming ? "Upcoming" : ended ? "Closed" : `Tap to bid · ${BID_COST} pt`}
-      </button>
+      </button>}
     </article>
   );
 }
