@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Auction state (points, auctions, bids) lives in a React context (src/components/app/AuctionStore.tsx) mounted in __root; bid rules are pure functions in src/lib/bidding.ts with tests. Why: shared across tabs without a backend yet.
+- Bottom nav is rendered once in __root (BottomNav). Why: same bar on every tab.

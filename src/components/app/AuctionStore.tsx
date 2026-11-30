@@ -1,0 +1,71 @@
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
+import { toast } from "sonner";
+import { placeBid, type Auction } from "../../lib/bidding";
+
+export const ME = "you";
+
+// Sample auctions; offsets (seconds) from page load.
+const SAMPLE: Array<Omit<Auction, "startsAt" | "endsAt" | "lastBidder"> & { start: number; end: number }> = [
+  { id: "1", brand: "Amazon", category: "Shopping", name: "$50 Amazon Gift Card", value: 50, price: 3.42, start: -3600, end: 45 },
+  { id: "2", brand: "Starbucks", category: "Food & Drink", name: "$25 Starbucks Card", value: 25, price: 1.18, start: -900, end: 8 },
+  { id: "3", brand: "Target", category: "Shopping", name: "$100 Target Gift Card", value: 100, price: 7.6, start: -7200, end: 3 * 3600 + 125 },
+  { id: "4", brand: "Apple", category: "Tech", name: "$100 Apple Gift Card", value: 100, price: 12.04, start: -60, end: 2 * 86400 + 4 * 3600 + 300 },
+  { id: "5", brand: "Netflix", category: "Entertainment", name: "$30 Netflix Card", value: 30, price: 0, start: 2 * 3600 + 900, end: 5 * 3600 },
+  { id: "6", brand: "DoorDash", category: "Food & Drink", name: "$40 DoorDash Card", value: 40, price: 0, start: 86400 + 6 * 3600, end: 2 * 86400 },
+];
+
+export type BidRecord = { auctionId: string; price: number; at: number };
+
+type Store = {
+  now: number | null;
+  points: number;
+  auctions: Auction[];
+  bids: BidRecord[];
+  bid: (id: string) => void;
+  addPoints: (n: number) => void;
+};
+
+const Ctx = createContext<Store | null>(null);
+
+export function AuctionProvider({ children }: { children: ReactNode }) {
+  const [now, setNow] = useState<number | null>(null);
+  const [points, setPoints] = useState(240);
+  const [auctions, setAuctions] = useState<Auction[]>([]);
+  const [bids, setBids] = useState<BidRecord[]>([]);
+
+  useEffect(() => {
+    const base = Date.now();
+    setAuctions(SAMPLE.map(({ start, end, ...a }) => ({ ...a, startsAt: base + start * 1000, endsAt: base + end * 1000, lastBidder: null })));
+    setNow(base);
+    const t = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, []);
+
+  const bid = useCallback(
+    (id: string) => {
+      const a = auctions.find((x) => x.id === id);
+      if (!a) return;
+      const t = Date.now();
+      const r = placeBid(a, points, t, ME);
+      if (!r.ok) {
+        toast.error(r.reason === "no-points" ? "You're out of points. Get more to keep bidding." : "This auction isn't open for bids.");
+        return;
+      }
+      setPoints(r.points);
+      setAuctions((list) => list.map((x) => (x.id === id ? r.auction : x)));
+      setBids((b) => [{ auctionId: id, price: r.auction.price, at: t }, ...b]);
+      setNow(t);
+    },
+    [auctions, points],
+  );
+
+  const addPoints = useCallback((n: number) => setPoints((p) => p + n), []);
+
+  return <Ctx.Provider value={{ now, points, auctions, bids, bid, addPoints }}>{children}</Ctx.Provider>;
+}
+
+export function useAuctions() {
+  const s = useContext(Ctx);
+  if (!s) throw new Error("useAuctions must be inside AuctionProvider");
+  return s;
+}
