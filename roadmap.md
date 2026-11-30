@@ -6,3 +6,4 @@
 - [x] Browse: Filters button opens a bottom sheet (category, price range, time left, bids remaining, hot/watchlist switches, Apply/Clear)
 - [x] Auction cards: ended auctions show a gray "Auction Ended" pill where the timer was
 - [x] Auction cards: more space between the clock icon and the time in every timer pill
+- [x] Browse: points pill in the header's top right; Filters button inline at the right end of the category chip row

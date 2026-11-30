@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { ChevronDown, ChevronLeft, Search, SlidersHorizontal, X } from "lucide-react";
+import { ChevronDown, ChevronLeft, Coins, Plus, Search, SlidersHorizontal, X } from "lucide-react";
+import { toast } from "sonner";
 import { type Auction } from "../../lib/bidding";
 import { MAIN, MORE, type Category } from "../../lib/categories";
 import { DEFAULT_FILTERS, matchesFilters, type Filters } from "../../lib/filters";
@@ -8,12 +9,16 @@ import { AuctionCard } from "./AuctionCard";
 import { FilterSheet } from "./FilterSheet";
 
 export function BrowseScreen() {
-  const { now, auctions, points, watchlist } = useAuctions();
+  const { now, auctions, points, watchlist, addPoints } = useAuctions();
   const [showSearch, setShowSearch] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [showMore, setShowMore] = useState(false);
   const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
   const [query, setQuery] = useState("");
+  const add50 = () => {
+    addPoints(50);
+    toast.success("Added 50 free points");
+  };
   const cat = filters.category as Category;
   const q = query.trim().toLowerCase();
   const list =
@@ -63,44 +68,49 @@ export function BrowseScreen() {
                 </button>
               )}
             </label>
-            <IconBtn label="Filters" onClick={() => setSheetOpen(true)}>
-              <SlidersHorizontal className="size-4" strokeWidth={2} aria-hidden />
-            </IconBtn>
+            <PointsPill points={points} onAdd={add50} />
           </div>
         ) : (
           <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
             <h1 className="truncate font-display text-3xl font-semibold tracking-tight text-foreground">Browse</h1>
-            <div className="flex shrink-0 gap-2">
+            <div className="flex shrink-0 items-center gap-2">
               <IconBtn label="Search" active={showSearch} onClick={() => setShowSearch((v) => !v)}>
                 <Search className="size-4" strokeWidth={2} aria-hidden />
               </IconBtn>
-              <IconBtn label="Filters" onClick={() => setSheetOpen(true)}>
-                <SlidersHorizontal className="size-4" strokeWidth={2} aria-hidden />
-              </IconBtn>
+              <PointsPill points={points} onAdd={add50} />
             </div>
           </div>
         )}
 
         <div className="relative mt-3">
-          <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label="Category">
-            {MAIN.map((c) => (
-              <Chip
-                key={c}
-                active={cat === c}
-                onClick={() => {
-                  setFilters((f) => ({ ...f, category: c }));
-                  setShowMore(false);
-                }}
-              >
-                {c}
+          <div className="flex items-center gap-2">
+            <div
+              className="-ml-4 flex min-w-0 flex-1 gap-2 overflow-x-auto pb-1 pl-4 [scrollbar-width:none]"
+              role="group"
+              aria-label="Category"
+            >
+              {MAIN.map((c) => (
+                <Chip
+                  key={c}
+                  active={cat === c}
+                  onClick={() => {
+                    setFilters((f) => ({ ...f, category: c }));
+                    setShowMore(false);
+                  }}
+                >
+                  {c}
+                </Chip>
+              ))}
+              <Chip active={MORE.includes(cat)} onClick={() => setShowMore((v) => !v)}>
+                <span className="inline-flex items-center gap-1">
+                  {MORE.includes(cat) ? cat : "More"}{" "}
+                  <ChevronDown className="size-4" aria-hidden />
+                </span>
               </Chip>
-            ))}
-            <Chip active={MORE.includes(cat)} onClick={() => setShowMore((v) => !v)}>
-              <span className="inline-flex items-center gap-1">
-                {MORE.includes(cat) ? cat : "More"}{" "}
-                <ChevronDown className="size-4" aria-hidden />
-              </span>
-            </Chip>
+            </div>
+            <IconBtn label="Filters" onClick={() => setSheetOpen(true)}>
+              <SlidersHorizontal className="size-4" strokeWidth={2} aria-hidden />
+            </IconBtn>
           </div>
           {showMore && (
             <div className="absolute right-0 top-full z-20 mt-1 min-w-40 rounded-2xl border border-border bg-card p-1.5 shadow-lg">
@@ -182,9 +192,26 @@ function IconBtn({
       aria-label={label}
       aria-pressed={active}
       onClick={onClick}
-      className={`grid size-8 place-items-center rounded-[12px] border shadow-xs ${active ? "border-ink bg-ink text-background" : "border-border bg-card text-foreground"}`}
+      className={`grid size-8 shrink-0 place-items-center rounded-[12px] border shadow-xs ${active ? "border-ink bg-ink text-background" : "border-border bg-card text-foreground"}`}
     >
       {children}
     </button>
+  );
+}
+
+function PointsPill({ points, onAdd }: { points: number; onAdd: () => void }) {
+  return (
+    <div className="flex h-8 shrink-0 items-center gap-1.5 rounded-[12px] border border-border bg-card px-2 shadow-xs">
+      <Coins className="size-4 shrink-0 text-primary" aria-hidden />
+      <span className="text-sm font-bold tabular-nums text-foreground">{points}</span>
+      <button
+        type="button"
+        aria-label="Get points"
+        onClick={onAdd}
+        className="grid size-5 shrink-0 place-items-center rounded-full bg-ink text-background"
+      >
+        <Plus className="size-3.5" strokeWidth={2.5} aria-hidden />
+      </button>
+    </div>
   );
 }
