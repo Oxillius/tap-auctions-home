@@ -124,38 +124,35 @@ function AuctionCard({ a, now }: { a: Auction; now: number }) {
   const urgent = !upcoming && isFinalMinute(left);
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card">
-      <div className="flex aspect-[4/3] items-center justify-center bg-gradient-card p-3">
-        <div className="text-center">
-          <p className="font-display text-lg font-black leading-tight text-accent-foreground">{a.brand}</p>
-          <p className="text-2xl font-black tabular-nums text-accent-foreground">${a.value}</p>
-        </div>
-      </div>
-      <div className="flex flex-1 flex-col gap-1.5 p-3">
-        <h3 className="line-clamp-2 min-h-[2.5em] text-sm font-semibold leading-tight text-card-foreground">{a.name}</h3>
-        {upcoming ? (
-          <>
-            <p className="text-xs text-muted-foreground">Starts in</p>
-            <p className="font-mono text-base font-bold tabular-nums text-foreground">{formatCountdown(a.startsAt - now)}</p>
-          </>
-        ) : (
-          <>
-            <p className={`text-xs ${urgent ? "text-urgent" : "text-muted-foreground"}`}>
-              {ended ? "Final price" : "Ends in"} · <span className="tabular-nums">${a.price.toFixed(2)}</span>
-            </p>
-            <p className={`font-mono text-base font-bold tabular-nums ${urgent ? "text-urgent" : ended ? "text-muted-foreground" : "text-foreground"}`}>
-              {ended ? "Ended" : formatCountdown(left)}
-            </p>
-          </>
-        )}
-        <button
-          type="button"
-          disabled={ended || upcoming}
-          className="mt-auto rounded-lg bg-primary py-2 text-sm font-bold text-primary-foreground active:scale-95 disabled:bg-muted disabled:text-muted-foreground"
+    <article className="flex flex-col rounded-2xl border border-border bg-card p-3">
+      <div className="flex items-center justify-between gap-2">
+        <span className="truncate text-xs font-bold uppercase tracking-wider text-muted-foreground">{a.brand}</span>
+        <span
+          className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
+            upcoming ? "bg-secondary text-secondary-foreground" : ended ? "bg-muted text-muted-foreground" : "bg-accent text-accent-foreground"
+          }`}
         >
-          {upcoming ? "Upcoming" : ended ? "Closed" : "Tap to bid"}
-        </button>
+          {upcoming ? "Soon" : ended ? "Ended" : "Live"}
+        </span>
       </div>
+      <p className="mt-3 font-display text-3xl font-bold tabular-nums text-card-foreground">${a.value}</p>
+      <h3 className="mt-0.5 line-clamp-2 min-h-[2.5em] text-sm leading-tight text-muted-foreground">{a.name}</h3>
+      <div className="mt-3 border-t border-border pt-3">
+        <p className={`text-xs ${urgent ? "text-urgent" : "text-muted-foreground"}`}>
+          {upcoming ? "Starts in" : ended ? "Final price" : "Ends in"}
+          {!upcoming && <> · <span className="tabular-nums">${a.price.toFixed(2)}</span></>}
+        </p>
+        <p className={`font-mono text-lg font-bold tabular-nums ${urgent ? "text-urgent" : ended ? "text-muted-foreground" : "text-foreground"}`}>
+          {upcoming ? formatCountdown(a.startsAt - now) : ended ? "Ended" : formatCountdown(left)}
+        </p>
+      </div>
+      <button
+        type="button"
+        disabled={ended || upcoming}
+        className="mt-3 rounded-full bg-primary py-2 text-sm font-bold text-primary-foreground active:scale-95 disabled:bg-muted disabled:text-muted-foreground"
+      >
+        {upcoming ? "Upcoming" : ended ? "Closed" : "Tap to bid"}
+      </button>
     </article>
   );
 }
