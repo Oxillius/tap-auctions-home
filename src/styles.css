@@ -64,6 +64,14 @@
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
   --color-urgent: var(--urgent);
+  --color-auction-price: var(--auction-price);
+  --color-auction-bids: var(--auction-bids);
+  --color-auction-bids-foreground: var(--auction-bids-foreground);
+  --color-auction-timer: var(--auction-timer);
+  --color-auction-timer-foreground: var(--auction-timer-foreground);
+  --color-auction-hot: var(--auction-hot);
+  --color-auction-photo-foreground: var(--auction-photo-foreground);
+  --color-auction-border: var(--auction-border);
   --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --color-sidebar: var(--sidebar);
@@ -94,9 +102,17 @@
   --accent: oklch(0.86 0.15 90);
   --accent-foreground: oklch(0.25 0.05 60);
   --urgent: oklch(0.55 0.15 25);
+  --auction-price: oklch(0.61 0.2 143);
+  --auction-bids: oklch(0.96 0.02 260);
+  --auction-bids-foreground: oklch(0.23 0.08 260);
+  --auction-timer: oklch(0.95 0.025 20);
+  --auction-timer-foreground: oklch(0.57 0.23 27);
+  --auction-hot: oklch(0.57 0.25 27);
+  --auction-photo-foreground: oklch(1 0 0);
+  --auction-border: oklch(0.84 0.008 250);
   --gradient-card: linear-gradient(135deg, oklch(0.88 0.14 92), oklch(0.8 0.15 70));
   --shadow-pop: 0 4px 0 0 oklch(0.36 0.08 180);
-  --shadow-auction: 0 2px 5px oklch(0.2 0.02 200 / 10%);
+  --shadow-auction: 0 7px 18px oklch(0.25 0.025 250 / 12%), 0 1px 1px oklch(0.25 0.025 250 / 16%);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
   --border: oklch(0.9 0.015 85);
@@ -119,6 +135,12 @@
 
 .dark {
   color-scheme: dark;
+  --auction-price: oklch(0.78 0.19 143);
+  --auction-bids: oklch(0.28 0.04 260);
+  --auction-bids-foreground: oklch(0.91 0.03 260);
+  --auction-timer: oklch(0.28 0.04 25);
+  --auction-timer-foreground: oklch(0.8 0.14 25);
+  --auction-border: oklch(0.4 0.01 250);
   --shadow-auction: 0 2px 5px oklch(0 0 0 / 25%);
   --background: oklch(0.129 0.042 264.695);
   --foreground: oklch(0.984 0.003 247.858);

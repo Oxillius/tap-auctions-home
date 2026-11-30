@@ -4,7 +4,7 @@ import target from "../../assets/giftcards/target.jpg";
 import apple from "../../assets/giftcards/apple.jpg";
 import netflix from "../../assets/giftcards/netflix.jpg";
 import doordash from "../../assets/giftcards/doordash.jpg";
-import { Clock3, Gavel } from "lucide-react";
+import { Clock3, Flame, Gavel, Heart } from "lucide-react";
 import { Button } from "../ui/button";
 
 const PHOTOS: Record<string, string> = { Amazon: amazon, Starbucks: starbucks, Target: target, Apple: apple, Netflix: netflix, DoorDash: doordash };
@@ -23,29 +23,31 @@ export function AuctionCard({ a, now, showBid = true }: { a: Auction; now: numbe
   const leading = a.lastBidder === ME;
 
   return (
-    <article className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-auction">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-b-2xl bg-muted">
+    <article className="flex min-w-0 flex-col overflow-hidden rounded-[20px] border border-auction-border bg-card shadow-auction">
+      <div className="relative aspect-[7/5] overflow-hidden bg-muted">
         {PHOTOS[a.brand] && <img src={PHOTOS[a.brand]} alt={`${a.name} photo`} width={944} height={704} loading="lazy" className="size-full object-cover" />}
-        <span className={`absolute left-2 top-2 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${upcoming ? "bg-secondary text-secondary-foreground" : ended ? "bg-muted text-muted-foreground" : "bg-accent text-accent-foreground"}`}>
+        <span className={`absolute left-2.5 top-2.5 inline-flex h-7 items-center gap-1 rounded-full px-2.5 text-[10px] font-bold uppercase ${upcoming ? "bg-secondary text-secondary-foreground" : ended ? "bg-muted text-muted-foreground" : "bg-auction-hot text-auction-photo-foreground"}`}>
+          {!upcoming && !ended && <Flame className="size-3.5" fill="currentColor" aria-hidden />}
           {upcoming ? "Soon" : ended ? (leading ? "Won" : "Ended") : "Live"}
         </span>
+        <Heart className="absolute right-3 top-3 size-6 text-auction-photo-foreground drop-shadow-sm" strokeWidth={2} aria-hidden />
       </div>
-      <div className="flex flex-1 flex-col px-2.5 pb-3 pt-2">
+      <div className="flex flex-1 flex-col px-3 pb-3.5 pt-2.5">
         <h3 className="line-clamp-2 min-h-[2.5em] font-display text-base font-bold leading-tight text-card-foreground">{a.name}</h3>
-        <div className="mt-1 flex flex-wrap items-baseline gap-x-2">
-          <p className="font-display text-2xl font-bold tabular-nums text-primary">${a.price.toFixed(2)}</p>
-          <span className="text-xs font-semibold tabular-nums text-muted-foreground line-through" aria-label={`Gift card value: $${a.value}`}>${a.value.toFixed(2)}</span>
+        <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-1">
+          <p className="font-display text-[26px] font-extrabold leading-tight tabular-nums text-auction-price">${a.price.toFixed(2)}</p>
+          <span className="text-xs font-bold tabular-nums text-muted-foreground line-through" aria-label={`Gift card value: $${a.value}`}>${a.value.toFixed(2)}</span>
         </div>
-        <div className="mt-2 grid grid-cols-[auto_minmax(0,1fr)] items-stretch gap-1">
-          <span className="flex items-center justify-center gap-1 rounded-[6px] bg-secondary px-2 py-1.5 text-[10px] font-bold text-secondary-foreground">
-            <Gavel className="size-3 shrink-0" aria-hidden />
-            {bidCount} {bidCount === 1 ? "bid" : "bids"}
+        <div className="mt-3 grid h-9 grid-cols-[auto_minmax(0,1fr)] items-stretch gap-1.5">
+          <span className="flex items-center justify-center gap-1 rounded-full bg-auction-bids px-2 text-[11px] font-bold text-auction-bids-foreground">
+            <Gavel className="size-4 shrink-0" fill="currentColor" aria-hidden />
+            {bidCount} {bidCount === 1 ? "Bid" : "Bids"}
           </span>
-          <div className={`flex min-w-0 items-center justify-center gap-1 rounded-[6px] px-1.5 py-1.5 ${urgent ? "bg-urgent/10 text-urgent" : "bg-muted text-muted-foreground"}`}>
-            <Clock3 className="size-3 shrink-0" aria-hidden />
+          <div className={`flex min-w-0 items-center justify-center gap-1 rounded-full px-1.5 ${ended ? "bg-muted text-muted-foreground" : urgent ? "bg-auction-timer text-urgent" : "bg-auction-timer text-auction-timer-foreground"}`}>
+            <Clock3 className="size-4 shrink-0" strokeWidth={2.5} aria-hidden />
             <div className="min-w-0 text-center">
-              <p className="text-[9px] font-medium leading-tight">{upcoming ? "Starts in" : ended ? "Final price" : "Ends in"}</p>
-              <p className="whitespace-nowrap font-mono text-[10px] font-bold leading-tight tabular-nums">{upcoming ? formatCountdown(a.startsAt - now) : ended ? "Ended" : formatCountdown(left)}</p>
+              <p className="text-[8px] font-medium leading-tight">{upcoming ? "Starts in" : ended ? "Final price" : "Ends in"}</p>
+              <p className="whitespace-nowrap font-mono text-[11px] font-bold leading-tight tabular-nums">{upcoming ? formatCountdown(a.startsAt - now) : ended ? "Ended" : formatCountdown(left)}</p>
             </div>
           </div>
         </div>
