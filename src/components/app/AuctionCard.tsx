@@ -22,14 +22,36 @@ export function AuctionCard({ a, now, showBid = true }: { a: Auction; now: numbe
   const urgent = status === "live" && isFinalMinute(left);
   const leading = a.lastBidder === ME;
 
+  const timerMs = upcoming ? a.startsAt - now : left;
+  const timerText = ended ? "Sold" : formatCountdown(timerMs);
+  const timerLabel = upcoming ? `Starts in ${timerText}` : ended ? "Sold" : `Ends in ${timerText}`;
+  // The compact "2d 4h 05m 30s" form is too wide to share a row with the bids pill.
+  const stacked = !ended && timerMs >= 86_400_000;
+
+  const bidsPill = (
+    <span className="flex items-center justify-center gap-1 rounded-full bg-auction-bids px-2 py-1.5 text-[11px] font-bold text-auction-bids-foreground">
+      <Gavel className="size-4 shrink-0" fill="currentColor" aria-hidden />
+      {bidCount} {bidCount === 1 ? "Bid" : "Bids"}
+    </span>
+  );
+
+  const timerPill = (
+    <div className={`flex min-w-0 items-center justify-center gap-1 rounded-full px-1.5 py-1.5 ${ended ? "bg-muted text-muted-foreground" : urgent ? "bg-auction-timer text-urgent" : "bg-auction-timer text-auction-timer-foreground"}`} aria-label={timerLabel}>
+      <Clock3 className="size-4 shrink-0" strokeWidth={2.5} aria-hidden />
+      <p className="whitespace-nowrap font-mono text-[11px] font-bold leading-tight tabular-nums">{timerText}</p>
+    </div>
+  );
+
   return (
     <article className="flex min-w-0 flex-col overflow-hidden rounded-[20px] border border-auction-border bg-card shadow-auction">
       <div className="relative aspect-[7/5] overflow-hidden bg-muted">
         {PHOTOS[a.brand] && <img src={PHOTOS[a.brand]} alt={`${a.name} photo`} width={944} height={704} loading="lazy" className="size-full object-cover" />}
-        <span className={`absolute left-2.5 top-2.5 inline-flex h-7 items-center gap-1 rounded-full px-2.5 text-[10px] font-bold uppercase ${upcoming ? "bg-secondary text-secondary-foreground" : ended ? "bg-muted text-muted-foreground" : "bg-auction-hot text-auction-photo-foreground"}`}>
-          {!upcoming && !ended && <Flame className="size-3.5" fill="currentColor" aria-hidden />}
-          {upcoming ? "Soon" : ended ? (leading ? "Won" : "Sold") : "Live"}
-        </span>
+        {!upcoming && (
+          <span className={`absolute left-2.5 top-2.5 inline-flex h-7 items-center gap-1 rounded-full px-2.5 text-[10px] font-bold uppercase ${ended ? "bg-muted text-muted-foreground" : "bg-auction-hot text-auction-photo-foreground"}`}>
+            {!ended && <Flame className="size-3.5" fill="currentColor" aria-hidden />}
+            {ended ? (leading ? "Won" : "Sold") : "Live"}
+          </span>
+        )}
         <Heart className="absolute right-3 top-3 size-6 text-auction-photo-foreground drop-shadow-sm" strokeWidth={2} aria-hidden />
       </div>
       <div className="flex flex-1 flex-col px-3 pb-3.5 pt-2.5">
@@ -38,18 +60,17 @@ export function AuctionCard({ a, now, showBid = true }: { a: Auction; now: numbe
           <p className="font-display text-[26px] font-bold leading-tight tabular-nums text-auction-price">${a.price.toFixed(2)}</p>
           <span className="text-xs font-bold tabular-nums text-muted-foreground line-through" aria-label={`Gift card value: $${a.value}`}>${a.value.toFixed(2)}</span>
         </div>
-        <div className="mt-3 grid h-9 grid-cols-[auto_minmax(0,1fr)] items-stretch gap-1.5">
-          <span className="flex items-center justify-center gap-1 rounded-full bg-auction-bids px-2 text-[11px] font-bold text-auction-bids-foreground">
-            <Gavel className="size-4 shrink-0" fill="currentColor" aria-hidden />
-            {bidCount} {bidCount === 1 ? "Bid" : "Bids"}
-          </span>
-          <div className={`flex min-w-0 items-center justify-center gap-1 rounded-full px-1.5 ${ended ? "bg-muted text-muted-foreground" : urgent ? "bg-auction-timer text-urgent" : "bg-auction-timer text-auction-timer-foreground"}`}>
-            <Clock3 className="size-4 shrink-0" strokeWidth={2.5} aria-hidden />
-            <div className="min-w-0 text-center">
-              <p className="whitespace-nowrap font-mono text-[11px] font-bold leading-tight tabular-nums" aria-label={upcoming ? `Starts in ${formatCountdown(a.startsAt - now)}` : ended ? "Sold" : `Ends in ${formatCountdown(left)}`}>{upcoming ? formatCountdown(a.startsAt - now) : ended ? "Sold" : formatCountdown(left)}</p>
-            </div>
+        {stacked ? (
+          <div className="mt-3 flex flex-col gap-1.5">
+            <div className="self-start">{bidsPill}</div>
+            {timerPill}
           </div>
-        </div>
+        ) : (
+          <div className="mt-3 grid h-9 grid-cols-[auto_minmax(0,1fr)] items-stretch gap-1.5">
+            {bidsPill}
+            {timerPill}
+          </div>
+        )}
         {leading && !upcoming && <p className="mt-2 text-xs font-semibold text-primary">{ended ? "You won this!" : "You're the top bidder"}</p>}
         {showBid && <Button
           type="button"
