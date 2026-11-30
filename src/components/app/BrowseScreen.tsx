@@ -144,7 +144,7 @@ export function BrowseScreen() {
           </p>
         )}
         <div className="grid grid-cols-2 gap-3 pt-1">
-          {now !== null && list.map((a) => <AuctionCard key={a.id} a={a} now={now} />)}
+          {now !== null && list.map((a) => <AuctionCard key={a.id} a={a} now={now} showBid={false} />)}
         </div>
       </main>
     </div>

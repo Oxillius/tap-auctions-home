@@ -37,11 +37,11 @@ export function AuctionCard({ a, now, showBid = true }: { a: Auction; now: numbe
           <span className="text-xs font-semibold tabular-nums text-muted-foreground line-through" aria-label={`Gift card value: $${a.value}`}>${a.value.toFixed(2)}</span>
         </div>
         <div className="mt-2 grid grid-cols-[auto_minmax(0,1fr)] items-stretch gap-1">
-          <span className="flex items-center justify-center gap-1 rounded-full bg-secondary px-2 py-1.5 text-[10px] font-bold text-secondary-foreground">
+          <span className="flex items-center justify-center gap-1 rounded-[6px] bg-secondary px-2 py-1.5 text-[10px] font-bold text-secondary-foreground">
             <Gavel className="size-3 shrink-0" aria-hidden />
             {bidCount} {bidCount === 1 ? "bid" : "bids"}
           </span>
-          <div className={`flex min-w-0 items-center justify-center gap-1 rounded-full px-1.5 py-1.5 ${urgent ? "bg-urgent/10 text-urgent" : "bg-muted text-muted-foreground"}`}>
+          <div className={`flex min-w-0 items-center justify-center gap-1 rounded-[6px] px-1.5 py-1.5 ${urgent ? "bg-urgent/10 text-urgent" : "bg-muted text-muted-foreground"}`}>
             <Clock3 className="size-3 shrink-0" aria-hidden />
             <div className="min-w-0 text-center">
               <p className="text-[9px] font-medium leading-tight">{upcoming ? "Starts in" : ended ? "Final price" : "Ends in"}</p>
