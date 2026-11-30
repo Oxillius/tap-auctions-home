@@ -57,6 +57,7 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
+  --color-ink: var(--ink);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -77,18 +78,19 @@
 
 :root {
   --radius: 0.75rem;
-  --background: oklch(0.975 0.012 85);
-  --foreground: oklch(0.2 0.02 200);
+  --background: #fdfdfd;
+  --foreground: #1a2133;
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.2 0.02 200);
+  --card-foreground: #1a2133;
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.2 0.02 200);
+  --popover-foreground: #1a2133;
+  --ink: #000000;
   --primary: oklch(0.5 0.1 180);
   --primary-foreground: oklch(0.99 0.005 85);
   --secondary: oklch(0.93 0.03 180);
   --secondary-foreground: oklch(0.3 0.06 180);
   --muted: oklch(0.94 0.01 85);
-  --muted-foreground: oklch(0.5 0.02 200);
+  --muted-foreground: #6a7288;
   --accent: oklch(0.86 0.15 90);
   --accent-foreground: oklch(0.25 0.05 60);
   --urgent: oklch(0.55 0.15 25);
