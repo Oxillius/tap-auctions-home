@@ -34,7 +34,7 @@ export function AuctionCard({ a, now, showBid = true }: { a: Auction; now: numbe
       )}
       <p className="mt-3 font-display text-3xl font-bold tabular-nums text-card-foreground">${a.value}</p>
       <h3 className="mt-0.5 line-clamp-2 min-h-[2.5em] text-sm leading-tight text-muted-foreground">{a.name}</h3>
-      <div className="mt-3 border-t border-border pt-3">
+      <div className="mt-1 border-t border-border pt-3">
         <p className={`text-xs ${urgent ? "text-urgent" : "text-muted-foreground"}`}>
           {upcoming ? "Starts in" : ended ? "Final price" : "Ends in"}
           {!upcoming && <> · <span className="tabular-nums">${a.price.toFixed(2)}</span></>}
