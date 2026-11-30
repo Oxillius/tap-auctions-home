@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Search } from "lucide-react";
 import { statusOf, type Auction, type AuctionStatus } from "../../lib/bidding";
 import { useAuctions } from "./AuctionStore";
 import { AuctionCard } from "./AuctionCard";
@@ -15,8 +16,13 @@ export function BrowseScreen() {
   const { now, auctions, points } = useAuctions();
   const [cat, setCat] = useState<(typeof CATEGORIES)[number]>("All");
   const [st, setSt] = useState<AuctionStatus | "all">("all");
+  const [query, setQuery] = useState("");
+  const q = query.trim().toLowerCase();
   const list = auctions.filter(
-    (a: Auction) => (cat === "All" || a.category === cat) && (st === "all" || (now !== null && statusOf(a, now) === st)),
+    (a: Auction) =>
+      (cat === "All" || a.category === cat) &&
+      (st === "all" || (now !== null && statusOf(a, now) === st)) &&
+      (!q || a.brand.toLowerCase().includes(q) || a.name.toLowerCase().includes(q)),
   );
 
   return (
@@ -26,20 +32,49 @@ export function BrowseScreen() {
           <h1 className="truncate font-display text-2xl font-bold tracking-tight text-foreground">Browse</h1>
           <span className="shrink-0 text-base font-bold tabular-nums text-foreground">{points} pts</span>
         </div>
-        <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4" role="group" aria-label="Category">
+
+        <label className="mt-3 flex items-center gap-2.5 rounded-xl border border-input bg-card px-3.5 py-2.5 focus-within:ring-2 focus-within:ring-ring">
+          <Search className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search gift cards"
+            aria-label="Search gift cards"
+            className="w-full min-w-0 bg-transparent text-base text-foreground outline-hidden placeholder:text-muted-foreground"
+          />
+        </label>
+
+        <div
+          className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1"
+          role="group"
+          aria-label="Category"
+        >
           {CATEGORIES.map((c) => (
             <Chip key={c} active={cat === c} onClick={() => setCat(c)}>{c}</Chip>
           ))}
         </div>
-        <div className="mt-2 flex gap-2" role="group" aria-label="Status">
+
+        <div
+          className="-mx-4 mt-1 flex gap-2 overflow-x-auto px-4 pb-1"
+          role="group"
+          aria-label="Status"
+        >
           {STATUSES.map((s) => (
             <Chip key={s.value} small active={st === s.value} onClick={() => setSt(s.value)}>{s.label}</Chip>
           ))}
         </div>
       </header>
+
       <main className="flex-1 px-4 pb-[calc(5rem+env(safe-area-inset-bottom))]">
-        {now !== null && list.length === 0 && <p className="py-12 text-center text-muted-foreground">No auctions here right now.</p>}
-        <div className="grid grid-cols-2 gap-3 pt-1">{now !== null && list.map((a) => <AuctionCard key={a.id} a={a} now={now} />)}</div>
+        {now !== null && list.length === 0 && (
+          <p className="py-12 text-center text-muted-foreground">
+            {q ? `No auctions match “${query}”.` : "No auctions here right now."}
+          </p>
+        )}
+        <div className="grid grid-cols-2 gap-3 pt-1">
+          {now !== null && list.map((a) => <AuctionCard key={a.id} a={a} now={now} />)}
+        </div>
       </main>
     </div>
   );
