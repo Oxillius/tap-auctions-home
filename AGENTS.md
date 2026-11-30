@@ -32,3 +32,4 @@ use the editor.
 ## Project rules
 - Auction state (points, auctions, bids) lives in a React context (src/components/app/AuctionStore.tsx) mounted in __root; bid rules are pure functions in src/lib/bidding.ts with tests. Why: shared across tabs without a backend yet.
 - Bottom nav is rendered once in __root (BottomNav). Why: same bar on every tab.
+- Auction cards share the reference-style photo, price and status-pill layout and use the design-system Button for bidding. Why: keep presentation consistent across tabs without changing bid behavior.
