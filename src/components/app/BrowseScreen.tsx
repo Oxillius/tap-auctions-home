@@ -44,7 +44,7 @@ export function BrowseScreen() {
             >
               <ChevronLeft className="size-4" strokeWidth={2} aria-hidden />
             </IconBtn>
-            <label className="flex h-9 min-w-0 flex-1 items-center gap-2.5 rounded-full border-2 border-ink bg-card px-3.5 focus-within:ring-2 focus-within:ring-ring">
+            <label className="flex h-9 min-w-0 flex-1 items-center gap-2.5 rounded-[14px] border border-ink bg-card px-3.5 focus-within:ring-2 focus-within:ring-ring">
               <Search className="size-4 shrink-0 text-muted-foreground" aria-hidden />
               <input
                 type="text"
