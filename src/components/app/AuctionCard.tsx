@@ -28,14 +28,14 @@ export function AuctionCard({ a, now, showBid = true }: { a: Auction; now: numbe
         {PHOTOS[a.brand] && <img src={PHOTOS[a.brand]} alt={`${a.name} photo`} width={944} height={704} loading="lazy" className="size-full object-cover" />}
         <span className={`absolute left-2.5 top-2.5 inline-flex h-7 items-center gap-1 rounded-full px-2.5 text-[10px] font-bold uppercase ${upcoming ? "bg-secondary text-secondary-foreground" : ended ? "bg-muted text-muted-foreground" : "bg-auction-hot text-auction-photo-foreground"}`}>
           {!upcoming && !ended && <Flame className="size-3.5" fill="currentColor" aria-hidden />}
-          {upcoming ? "Soon" : ended ? (leading ? "Won" : "Ended") : "Live"}
+          {upcoming ? "Soon" : ended ? (leading ? "Won" : "Sold") : "Live"}
         </span>
         <Heart className="absolute right-3 top-3 size-6 text-auction-photo-foreground drop-shadow-sm" strokeWidth={2} aria-hidden />
       </div>
       <div className="flex flex-1 flex-col px-3 pb-3.5 pt-2.5">
         <h3 className="line-clamp-2 min-h-[2.5em] font-display text-base font-bold leading-tight text-card-foreground">{a.name}</h3>
         <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-1">
-          <p className="font-display text-[26px] font-extrabold leading-tight tabular-nums text-auction-price">${a.price.toFixed(2)}</p>
+          <p className="font-display text-[26px] font-bold leading-tight tabular-nums text-auction-price">${a.price.toFixed(2)}</p>
           <span className="text-xs font-bold tabular-nums text-muted-foreground line-through" aria-label={`Gift card value: $${a.value}`}>${a.value.toFixed(2)}</span>
         </div>
         <div className="mt-3 grid h-9 grid-cols-[auto_minmax(0,1fr)] items-stretch gap-1.5">
@@ -47,7 +47,7 @@ export function AuctionCard({ a, now, showBid = true }: { a: Auction; now: numbe
             <Clock3 className="size-4 shrink-0" strokeWidth={2.5} aria-hidden />
             <div className="min-w-0 text-center">
               <p className="text-[8px] font-medium leading-tight">{upcoming ? "Starts in" : ended ? "Final price" : "Ends in"}</p>
-              <p className="whitespace-nowrap font-mono text-[11px] font-bold leading-tight tabular-nums">{upcoming ? formatCountdown(a.startsAt - now) : ended ? "Ended" : formatCountdown(left)}</p>
+              <p className="whitespace-nowrap font-mono text-[11px] font-bold leading-tight tabular-nums">{upcoming ? formatCountdown(a.startsAt - now) : ended ? "Sold" : formatCountdown(left)}</p>
             </div>
           </div>
         </div>

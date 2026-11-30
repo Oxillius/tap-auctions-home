@@ -11,7 +11,7 @@ const STATUSES: Array<{ label: string; value: AuctionStatus | "all" }> = [
   { label: "All", value: "all" },
   { label: "Live", value: "live" },
   { label: "Upcoming", value: "upcoming" },
-  { label: "Ended", value: "ended" },
+  { label: "Sold", value: "ended" },
 ];
 
 export function BrowseScreen() {
