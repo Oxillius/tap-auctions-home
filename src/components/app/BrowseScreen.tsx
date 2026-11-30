@@ -32,10 +32,10 @@ export function BrowseScreen() {
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-md flex-col bg-background">
-      <header className="sticky top-0 z-10 mb-3 bg-background/95 px-4 pb-3 pt-[max(env(safe-area-inset-top),1rem)] backdrop-blur">
+      <header className="sticky top-0 z-10 mb-3 bg-background/95 px-4 pb-2.5 pt-[max(env(safe-area-inset-top),0.75rem)] backdrop-blur">
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
-          <h1 className="truncate font-display text-4xl font-semibold tracking-tight text-foreground">Browse</h1>
-          <div className="flex shrink-0 gap-2.5">
+          <h1 className="truncate font-display text-3xl font-semibold tracking-tight text-foreground">Browse</h1>
+          <div className="flex shrink-0 gap-2">
             <IconBtn label="Search" active={showSearch} onClick={() => setShowSearch((v) => !v)}>
               <Search className="size-4" strokeWidth={2} aria-hidden />
             </IconBtn>
@@ -60,7 +60,7 @@ export function BrowseScreen() {
           </label>
         )}
 
-        <div className="relative mt-4">
+        <div className="relative mt-3">
           <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label="Category">
             {MAIN.map((c) => (
               <Chip
@@ -141,7 +141,7 @@ function Chip({
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={`shrink-0 rounded-[14px] border font-semibold ${small ? "px-3 py-1 text-xs" : "px-4 py-1.5 text-[15px]"} ${active ? "border-ink bg-ink text-background" : "border-border bg-card text-foreground"}`}
+      className={`shrink-0 rounded-[12px] border font-semibold ${small ? "px-3 py-1 text-xs" : "px-3.5 py-1 text-sm"} ${active ? "border-ink bg-ink text-background" : "border-border bg-card text-foreground"}`}
     >
       {children}
     </button>
@@ -165,7 +165,7 @@ function IconBtn({
       aria-label={label}
       aria-pressed={active}
       onClick={onClick}
-      className={`grid size-9 place-items-center rounded-[14px] border shadow-xs ${active ? "border-ink bg-ink text-background" : "border-border bg-card text-foreground"}`}
+      className={`grid size-8 place-items-center rounded-[12px] border shadow-xs ${active ? "border-ink bg-ink text-background" : "border-border bg-card text-foreground"}`}
     >
       {children}
     </button>
