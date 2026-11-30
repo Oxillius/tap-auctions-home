@@ -44,7 +44,7 @@ export function AuctionCard({ a, now, showBid = true }: { a: Auction; now: numbe
           <span className="text-sm font-bold tabular-nums text-muted-foreground line-through" aria-label={`Gift card value: $${a.value}`}>${a.value % 1 === 0 ? a.value.toFixed(0) : a.value.toFixed(2)}</span>
         </div>
         {!ended && (
-          <div className={`mt-3 flex h-9 items-center justify-center gap-1 rounded-full px-1.5 ${urgent ? "bg-auction-timer text-urgent" : "bg-auction-timer text-auction-timer-foreground"}`} aria-label={timerLabel}>
+          <div className={`mt-3 flex h-9 items-center justify-center gap-1 rounded-full px-1.5 ${urgent ? "bg-urgent" : "bg-auction-hot"} text-auction-photo-foreground`} aria-label={timerLabel}>
             <Clock3 className="size-4 shrink-0" strokeWidth={2.5} aria-hidden />
             <p className="whitespace-nowrap font-mono text-[11px] font-bold leading-tight tabular-nums">{timerText}</p>
           </div>
