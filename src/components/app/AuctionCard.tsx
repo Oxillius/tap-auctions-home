@@ -8,7 +8,7 @@ import { Clock3, Flame, Heart } from "lucide-react";
 import { Button } from "../ui/button";
 
 const PHOTOS: Record<string, string> = { Amazon: amazon, Starbucks: starbucks, Target: target, Apple: apple, Netflix: netflix, DoorDash: doordash };
-import { formatCountdown, isFinalMinute } from "../../lib/countdown";
+import { formatCountdown } from "../../lib/countdown";
 import { statusOf, BID_COST, type Auction } from "../../lib/bidding";
 import { ME, useAuctions } from "./AuctionStore";
 
@@ -18,7 +18,6 @@ export function AuctionCard({ a, now, showBid = true }: { a: Auction; now: numbe
   const upcoming = status === "upcoming";
   const ended = status === "ended";
   const left = a.endsAt - now;
-  const urgent = status === "live" && isFinalMinute(left);
   const leading = a.lastBidder === ME;
 
   const timerMs = upcoming ? a.startsAt - now : left;
@@ -44,7 +43,7 @@ export function AuctionCard({ a, now, showBid = true }: { a: Auction; now: numbe
           <span className="text-sm font-bold tabular-nums text-muted-foreground line-through" aria-label={`Gift card value: $${a.value}`}>${a.value % 1 === 0 ? a.value.toFixed(0) : a.value.toFixed(2)}</span>
         </div>
         {!ended && (
-          <div className={`mt-3 flex h-9 items-center justify-center gap-1 rounded-full px-1.5 ${urgent ? "bg-urgent" : "bg-auction-hot"} text-auction-photo-foreground`} aria-label={timerLabel}>
+          <div className={`mt-3 flex h-9 items-center justify-center gap-1 rounded-full px-1.5 bg-auction-hot text-auction-photo-foreground`} aria-label={timerLabel}>
             <Clock3 className="size-4 shrink-0" strokeWidth={2.5} aria-hidden />
             <p className="whitespace-nowrap font-mono text-[11px] font-bold leading-tight tabular-nums">{timerText}</p>
           </div>
