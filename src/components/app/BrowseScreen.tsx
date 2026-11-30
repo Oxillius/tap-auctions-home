@@ -34,7 +34,7 @@ export function BrowseScreen() {
     <div className="mx-auto flex min-h-dvh max-w-md flex-col bg-background">
       <header className="sticky top-0 z-10 mb-3 bg-background/95 px-4 pb-3 pt-[max(env(safe-area-inset-top),1rem)] backdrop-blur">
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
-          <h1 className="truncate font-display text-4xl font-extrabold tracking-tight text-foreground">Browse</h1>
+          <h1 className="truncate font-display text-4xl font-semibold tracking-tight text-foreground">Browse</h1>
           <div className="flex shrink-0 gap-2.5">
             <IconBtn label="Search" active={showSearch} onClick={() => setShowSearch((v) => !v)}>
               <Search className="size-5" strokeWidth={2} aria-hidden />
@@ -107,7 +107,7 @@ function Chip({ active, small, onClick, children }: { active: boolean; small?: b
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={`shrink-0 rounded-full border font-semibold ${small ? "px-3 py-1 text-xs" : "px-5 py-2.5 text-[15px]"} ${active ? "border-foreground bg-foreground text-background" : "border-border bg-card text-foreground"}`}
+      className={`shrink-0 rounded-lg border font-semibold ${small ? "px-3 py-1 text-xs" : "px-5 py-2.5 text-[15px]"} ${active ? "border-foreground bg-foreground text-background" : "border-border bg-card text-foreground"}`}
     >
       {children}
     </button>
@@ -116,7 +116,7 @@ function Chip({ active, small, onClick, children }: { active: boolean; small?: b
 
 function IconBtn({ label, active, onClick, children }: { label: string; active: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
-    <button type="button" aria-label={label} aria-pressed={active} onClick={onClick} className={`grid size-12 place-items-center rounded-2xl border shadow-xs ${active ? "border-foreground bg-foreground text-background" : "border-border bg-card text-foreground"}`}>
+    <button type="button" aria-label={label} aria-pressed={active} onClick={onClick} className={`grid size-12 place-items-center rounded-xl border shadow-xs ${active ? "border-foreground bg-foreground text-background" : "border-border bg-card text-foreground"}`}>
       {children}
     </button>
   );
