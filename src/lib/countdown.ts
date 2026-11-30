@@ -7,7 +7,7 @@ export function formatCountdown(ms: number): string {
     const h = Math.floor((total % 86400) / 3600);
     const m = Math.floor((total % 3600) / 60);
     const s = total % 60;
-    return `${d}d ${h}h ${pad(m)}m ${pad(s)}s`;
+    return `${d}d${h}h${pad(m)}m${pad(s)}s`;
   }
   return `${pad(Math.floor(total / 3600))}:${pad(Math.floor((total % 3600) / 60))}:${pad(total % 60)}`;
 }
