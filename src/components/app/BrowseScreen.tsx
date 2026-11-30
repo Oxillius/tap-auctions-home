@@ -141,7 +141,7 @@ function Chip({
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={`shrink-0 rounded-lg border font-semibold ${small ? "px-3 py-1 text-xs" : "px-4 py-1 text-[15px]"} ${active ? "border-foreground bg-foreground text-background" : "border-border bg-card text-foreground"}`}
+      className={`shrink-0 rounded-lg border font-semibold ${small ? "px-3 py-1 text-xs" : "px-4 py-1.5 text-[15px]"} ${active ? "border-foreground bg-foreground text-background" : "border-border bg-card text-foreground"}`}
     >
       {children}
     </button>
@@ -165,7 +165,7 @@ function IconBtn({
       aria-label={label}
       aria-pressed={active}
       onClick={onClick}
-      className={`grid size-8 place-items-center rounded-lg border shadow-xs ${active ? "border-foreground bg-foreground text-background" : "border-border bg-card text-foreground"}`}
+      className={`grid size-9 place-items-center rounded-lg border shadow-xs ${active ? "border-foreground bg-foreground text-background" : "border-border bg-card text-foreground"}`}
     >
       {children}
     </button>
