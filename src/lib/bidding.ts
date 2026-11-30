@@ -1,7 +1,7 @@
 export type Auction = {
   id: string;
   brand: string;
-  category: "Shopping" | "Food & Drink" | "Entertainment" | "Tech";
+  category: "Gift Cards" | "Electronics" | "Bids" | "Home & Kitchen" | "Tools" | "Gaming";
   name: string;
   value: number;
   price: number;
@@ -26,8 +26,7 @@ export function statusOf(a: Auction, now: number): AuctionStatus {
 }
 
 export type BidResult =
-  | { ok: true; auction: Auction; points: number }
-  | { ok: false; reason: "not-live" | "no-points" };
+  { ok: true; auction: Auction; points: number } | { ok: false; reason: "not-live" | "no-points" };
 
 export function placeBid(a: Auction, points: number, now: number, bidder: string): BidResult {
   if (statusOf(a, now) !== "live") return { ok: false, reason: "not-live" };
