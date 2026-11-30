@@ -1,34 +1,29 @@
 import { useState } from "react";
 import { ChevronDown, ChevronLeft, Search, SlidersHorizontal, X } from "lucide-react";
-import { statusOf, type Auction, type AuctionStatus } from "../../lib/bidding";
+import { type Auction } from "../../lib/bidding";
+import { MAIN, MORE, type Category } from "../../lib/categories";
+import { DEFAULT_FILTERS, matchesFilters, type Filters } from "../../lib/filters";
 import { useAuctions } from "./AuctionStore";
 import { AuctionCard } from "./AuctionCard";
-
-const CATEGORIES = ["All", "Gift Cards", "Electronics", "Gaming", "Home & Kitchen", "Tools", "Bids"] as const;
-const MAIN = ["All", "Gift Cards", "Electronics", "Gaming"] as const;
-const MORE = ["Home & Kitchen", "Tools", "Bids"] as const;
-const STATUSES: Array<{ label: string; value: AuctionStatus | "all" }> = [
-  { label: "All", value: "all" },
-  { label: "Live", value: "live" },
-  { label: "Upcoming", value: "upcoming" },
-  { label: "Sold", value: "ended" },
-];
+import { FilterSheet } from "./FilterSheet";
 
 export function BrowseScreen() {
-  const { now, auctions } = useAuctions();
+  const { now, auctions, points, watchlist } = useAuctions();
   const [showSearch, setShowSearch] = useState(false);
-  const [showFilters, setShowFilters] = useState(false);
+  const [sheetOpen, setSheetOpen] = useState(false);
   const [showMore, setShowMore] = useState(false);
-  const [cat, setCat] = useState<(typeof CATEGORIES)[number]>("All");
-  const [st, setSt] = useState<AuctionStatus | "all">("all");
+  const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
   const [query, setQuery] = useState("");
+  const cat = filters.category as Category;
   const q = query.trim().toLowerCase();
-  const list = auctions.filter(
-    (a: Auction) =>
-      (cat === "All" || a.category === cat) &&
-      (st === "all" || (now !== null && statusOf(a, now) === st)) &&
-      (!q || a.brand.toLowerCase().includes(q) || a.name.toLowerCase().includes(q)),
-  );
+  const list =
+    now === null
+      ? []
+      : auctions.filter(
+          (a: Auction) =>
+            matchesFilters(a, now, points, watchlist, filters) &&
+            (!q || a.brand.toLowerCase().includes(q) || a.name.toLowerCase().includes(q)),
+        );
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-md flex-col bg-background">
@@ -68,7 +63,7 @@ export function BrowseScreen() {
                 </button>
               )}
             </label>
-            <IconBtn label="Filters" active={showFilters} onClick={() => setShowFilters((v) => !v)}>
+            <IconBtn label="Filters" onClick={() => setSheetOpen(true)}>
               <SlidersHorizontal className="size-4" strokeWidth={2} aria-hidden />
             </IconBtn>
           </div>
@@ -79,7 +74,7 @@ export function BrowseScreen() {
               <IconBtn label="Search" active={showSearch} onClick={() => setShowSearch((v) => !v)}>
                 <Search className="size-4" strokeWidth={2} aria-hidden />
               </IconBtn>
-              <IconBtn label="Filters" active={showFilters} onClick={() => setShowFilters((v) => !v)}>
+              <IconBtn label="Filters" onClick={() => setSheetOpen(true)}>
                 <SlidersHorizontal className="size-4" strokeWidth={2} aria-hidden />
               </IconBtn>
             </div>
@@ -93,16 +88,16 @@ export function BrowseScreen() {
                 key={c}
                 active={cat === c}
                 onClick={() => {
-                  setCat(c);
+                  setFilters((f) => ({ ...f, category: c }));
                   setShowMore(false);
                 }}
               >
                 {c}
               </Chip>
             ))}
-            <Chip active={MORE.includes(cat as (typeof MORE)[number])} onClick={() => setShowMore((v) => !v)}>
+            <Chip active={MORE.includes(cat)} onClick={() => setShowMore((v) => !v)}>
               <span className="inline-flex items-center gap-1">
-                {MORE.includes(cat as (typeof MORE)[number]) ? cat : "More"}{" "}
+                {MORE.includes(cat) ? cat : "More"}{" "}
                 <ChevronDown className="size-4" aria-hidden />
               </span>
             </Chip>
@@ -114,7 +109,7 @@ export function BrowseScreen() {
                   key={c}
                   type="button"
                   onClick={() => {
-                    setCat(c);
+                    setFilters((f) => ({ ...f, category: c }));
                     setShowMore(false);
                   }}
                   className={`block w-full rounded-xl px-3 py-2 text-left text-sm font-semibold ${cat === c ? "bg-muted" : ""}`}
@@ -125,16 +120,6 @@ export function BrowseScreen() {
             </div>
           )}
         </div>
-
-        {showFilters && (
-          <div className="-mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label="Status">
-            {STATUSES.map((s) => (
-              <Chip key={s.value} small active={st === s.value} onClick={() => setSt(s.value)}>
-                {s.label}
-              </Chip>
-            ))}
-          </div>
-        )}
       </header>
 
       <main className="flex-1 px-4 pb-[calc(5rem+env(safe-area-inset-bottom))]">
@@ -147,18 +132,24 @@ export function BrowseScreen() {
           {now !== null && list.map((a) => <AuctionCard key={a.id} a={a} now={now} showBid={false} />)}
         </div>
       </main>
+
+      <FilterSheet
+        open={sheetOpen}
+        onOpenChange={setSheetOpen}
+        value={filters}
+        onApply={(f) => setFilters(f)}
+        onClear={() => setFilters((f) => ({ ...DEFAULT_FILTERS, category: f.category }))}
+      />
     </div>
   );
 }
 
 function Chip({
   active,
-  small,
   onClick,
   children,
 }: {
   active: boolean;
-  small?: boolean;
   onClick: () => void;
   children: React.ReactNode;
 }) {
@@ -167,7 +158,7 @@ function Chip({
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={`shrink-0 rounded-[12px] border font-semibold ${small ? "px-3 py-1 text-xs" : "px-3.5 py-1 text-sm"} ${active ? "border-ink bg-ink text-background" : "border-border bg-card text-foreground"}`}
+      className={`shrink-0 rounded-[12px] border px-3.5 py-1 text-sm font-semibold ${active ? "border-ink bg-ink text-background" : "border-border bg-card text-foreground"}`}
     >
       {children}
     </button>

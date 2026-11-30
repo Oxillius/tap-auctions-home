@@ -13,8 +13,9 @@ import { statusOf, BID_COST, type Auction } from "../../lib/bidding";
 import { ME, useAuctions } from "./AuctionStore";
 
 export function AuctionCard({ a, now, showBid = true }: { a: Auction; now: number; showBid?: boolean }) {
-  const { bid } = useAuctions();
+  const { bid, watchlist, toggleWatch } = useAuctions();
   const status = statusOf(a, now);
+  const watched = watchlist.includes(a.id);
   const upcoming = status === "upcoming";
   const ended = status === "ended";
   const left = a.endsAt - now;
@@ -34,7 +35,20 @@ export function AuctionCard({ a, now, showBid = true }: { a: Auction; now: numbe
             {ended ? (leading ? "Won" : "Sold") : "Live"}
           </span>
         )}
-        <Heart className="absolute right-3 top-3 size-6 text-auction-photo-foreground drop-shadow-sm" strokeWidth={2} aria-hidden />
+        <button
+          type="button"
+          aria-label={watched ? `Remove ${a.name} from watchlist` : `Add ${a.name} to watchlist`}
+          aria-pressed={watched}
+          onClick={() => toggleWatch(a.id)}
+          className="absolute right-2.5 top-2.5 grid size-8 place-items-center rounded-full bg-ink/25 active:scale-90"
+        >
+          <Heart
+            className={`size-5 ${watched ? "text-auction-hot" : "text-auction-photo-foreground"}`}
+            fill={watched ? "currentColor" : "none"}
+            strokeWidth={2}
+            aria-hidden
+          />
+        </button>
       </div>
       <div className="flex flex-1 flex-col px-3 pb-3.5 pt-2.5">
         <h3 className="line-clamp-2 min-h-[2.5em] font-display text-base font-bold leading-tight text-card-foreground">{a.name}</h3>

@@ -8,6 +8,8 @@ export type Auction = {
   startsAt: number;
   endsAt: number;
   lastBidder: string | null;
+  /** Merchandising flag: shown when "Hot Items Only" is on. */
+  hot?: boolean;
 };
 
 /** Each bid costs this many points. */
