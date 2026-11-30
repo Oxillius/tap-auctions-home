@@ -3,6 +3,27 @@ import { Search } from "lucide-react";
 import { toast } from "sonner";
 import { useAuctions } from "../app/AuctionStore";
 import { AuctionCard } from "../app/AuctionCard";
+import { RecentWinners } from "./RecentWinners";
+import { statusOf, type Auction } from "../../lib/bidding";
+
+function Row({ title, items, now }: { title: string; items: Auction[]; now: number }) {
+  return (
+    <section aria-label={title} className="mb-6">
+      <h2 className="mb-2 px-4 text-lg font-semibold text-foreground">{title}</h2>
+      {items.length === 0 ? (
+        <p className="px-4 text-sm text-muted-foreground">Nothing here yet.</p>
+      ) : (
+        <div className="flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
+          {items.map((a) => (
+            <div key={a.id} className="w-[46%] shrink-0 snap-start">
+              <AuctionCard a={a} now={now} showBid={false} />
+            </div>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
 
 export function HomeScreen() {
   const { now, points, auctions, addPoints } = useAuctions();
@@ -39,13 +60,20 @@ export function HomeScreen() {
         </div>
       </header>
 
-      <main className="flex-1 px-4 pb-[calc(5rem+env(safe-area-inset-bottom))]">
+      <main className="flex-1 pb-[calc(5rem+env(safe-area-inset-bottom))]">
         {now !== null && filtered.length === 0 && (
           <p className="py-12 text-center text-muted-foreground">No auctions match “{query}”.</p>
         )}
-        <div className="grid grid-cols-2 gap-3 pt-1">
-          {now !== null && filtered.map((a) => <AuctionCard key={a.id} a={a} now={now} showBid={false} />)}
-        </div>
+        {now !== null && filtered.length > 0 && (
+          <>
+            {!q && <RecentWinners />}
+            <Row title="Recommended" items={filtered} now={now} />
+            <Row title="Live Now" items={filtered.filter((a) => statusOf(a, now) === "live")} now={now} />
+            <Row title="Newly Added" items={[...filtered].sort((a, b) => b.startsAt - a.startsAt)} now={now} />
+            <Row title="Gift Cards" items={filtered.filter((a) => a.category === "Gift Cards")} now={now} />
+            <Row title="Electronics" items={filtered.filter((a) => a.category === "Electronics")} now={now} />
+          </>
+        )}
       </main>
 
     </div>

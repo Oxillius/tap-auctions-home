@@ -7,7 +7,7 @@ import doordash from "../../assets/giftcards/doordash.jpg";
 import { Clock3, Flame, Heart } from "lucide-react";
 import { Button } from "../ui/button";
 
-const PHOTOS: Record<string, string> = { Amazon: amazon, Starbucks: starbucks, Target: target, Apple: apple, Netflix: netflix, DoorDash: doordash };
+export const PHOTOS: Record<string, string> = { Amazon: amazon, Starbucks: starbucks, Target: target, Apple: apple, Netflix: netflix, DoorDash: doordash };
 import { formatCountdown } from "../../lib/countdown";
 import { statusOf, BID_COST, type Auction } from "../../lib/bidding";
 import { ME, useAuctions } from "./AuctionStore";
