@@ -13,8 +13,8 @@ export function ProfileScreen() {
       <div className="flex items-center gap-3">
         <div className="grid size-14 shrink-0 place-items-center rounded-full bg-secondary font-display text-xl font-bold text-secondary-foreground">JD</div>
         <div className="min-w-0">
-          <p className="truncate text-lg font-bold text-foreground">Jordan Diaz</p>
-          <p className="truncate text-sm text-muted-foreground">jordan@example.com</p>
+          <p className="truncate text-lg font-bold text-foreground">John Doe</p>
+          <p className="truncate text-sm text-muted-foreground">johndoe@example.com</p>
         </div>
       </div>
 
