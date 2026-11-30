@@ -37,10 +37,10 @@ export function BrowseScreen() {
           <h1 className="truncate font-display text-4xl font-semibold tracking-tight text-foreground">Browse</h1>
           <div className="flex shrink-0 gap-2.5">
             <IconBtn label="Search" active={showSearch} onClick={() => setShowSearch((v) => !v)}>
-              <Search className="size-5" strokeWidth={2} aria-hidden />
+              <Search className="size-4" strokeWidth={2} aria-hidden />
             </IconBtn>
             <IconBtn label="Filters" active={showFilters} onClick={() => setShowFilters((v) => !v)}>
-              <SlidersHorizontal className="size-5" strokeWidth={2} aria-hidden />
+              <SlidersHorizontal className="size-4" strokeWidth={2} aria-hidden />
             </IconBtn>
           </div>
         </div>
@@ -141,7 +141,7 @@ function Chip({
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={`shrink-0 rounded-lg border font-semibold ${small ? "px-3 py-1 text-xs" : "px-5 py-2.5 text-[15px]"} ${active ? "border-foreground bg-foreground text-background" : "border-border bg-card text-foreground"}`}
+      className={`shrink-0 rounded-lg border font-semibold ${small ? "px-3 py-1 text-xs" : "px-4 py-1 text-[15px]"} ${active ? "border-foreground bg-foreground text-background" : "border-border bg-card text-foreground"}`}
     >
       {children}
     </button>
@@ -165,7 +165,7 @@ function IconBtn({
       aria-label={label}
       aria-pressed={active}
       onClick={onClick}
-      className={`grid size-12 place-items-center rounded-x2 border shadow-xs ${active ? "border-foreground bg-foreground text-background" : "border-border bg-card text-foreground"}`}
+      className={`grid size-8 place-items-center rounded-lg border shadow-xs ${active ? "border-foreground bg-foreground text-background" : "border-border bg-card text-foreground"}`}
     >
       {children}
     </button>
