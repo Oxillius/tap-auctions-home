@@ -46,8 +46,7 @@ export function AuctionCard({ a, now, showBid = true }: { a: Auction; now: numbe
           <div className={`flex min-w-0 items-center justify-center gap-1 rounded-full px-1.5 ${ended ? "bg-muted text-muted-foreground" : urgent ? "bg-auction-timer text-urgent" : "bg-auction-timer text-auction-timer-foreground"}`}>
             <Clock3 className="size-4 shrink-0" strokeWidth={2.5} aria-hidden />
             <div className="min-w-0 text-center">
-              <p className="text-[8px] font-medium leading-tight">{upcoming ? "Starts in" : ended ? "Final price" : "Ends in"}</p>
-              <p className="whitespace-nowrap font-mono text-[11px] font-bold leading-tight tabular-nums">{upcoming ? formatCountdown(a.startsAt - now) : ended ? "Sold" : formatCountdown(left)}</p>
+              <p className="whitespace-nowrap font-mono text-[11px] font-bold leading-tight tabular-nums" aria-label={upcoming ? `Starts in ${formatCountdown(a.startsAt - now)}` : ended ? "Sold" : `Ends in ${formatCountdown(left)}`}>{upcoming ? formatCountdown(a.startsAt - now) : ended ? "Sold" : formatCountdown(left)}</p>
             </div>
           </div>
         </div>
