@@ -22,8 +22,8 @@ export function AuctionCard({ a, now, showBid = true }: { a: Auction; now: numbe
   const leading = a.lastBidder === ME;
 
   const timerMs = upcoming ? a.startsAt - now : left;
-  const timerText = ended ? "Sold" : formatCountdown(timerMs);
-  const timerLabel = upcoming ? `Starts in ${timerText}` : ended ? "Sold" : `Ends in ${timerText}`;
+  const timerText = formatCountdown(timerMs);
+  const timerLabel = upcoming ? `Starts in ${timerText}` : `Ends in ${timerText}`;
 
   return (
     <article className="flex min-w-0 flex-col overflow-hidden rounded-[20px] border border-auction-border bg-card shadow-auction">
@@ -43,10 +43,12 @@ export function AuctionCard({ a, now, showBid = true }: { a: Auction; now: numbe
           <p className="font-display text-[26px] font-bold leading-tight tabular-nums text-auction-price">${a.price.toFixed(2)}</p>
           <span className="text-sm font-bold tabular-nums text-muted-foreground line-through" aria-label={`Gift card value: $${a.value}`}>${a.value % 1 === 0 ? a.value.toFixed(0) : a.value.toFixed(2)}</span>
         </div>
-        <div className={`mt-3 flex h-9 items-center justify-center gap-1 rounded-full px-1.5 ${ended ? "bg-muted text-muted-foreground" : urgent ? "bg-auction-timer text-urgent" : "bg-auction-timer text-auction-timer-foreground"}`} aria-label={timerLabel}>
-          <Clock3 className="size-4 shrink-0" strokeWidth={2.5} aria-hidden />
-          <p className="whitespace-nowrap font-mono text-[11px] font-bold leading-tight tabular-nums">{timerText}</p>
-        </div>
+        {!ended && (
+          <div className={`mt-3 flex h-9 items-center justify-center gap-1 rounded-full px-1.5 ${urgent ? "bg-auction-timer text-urgent" : "bg-auction-timer text-auction-timer-foreground"}`} aria-label={timerLabel}>
+            <Clock3 className="size-4 shrink-0" strokeWidth={2.5} aria-hidden />
+            <p className="whitespace-nowrap font-mono text-[11px] font-bold leading-tight tabular-nums">{timerText}</p>
+          </div>
+        )}
         {leading && !upcoming && <p className="mt-2 text-xs font-semibold text-primary">{ended ? "You won this!" : "You're the top bidder"}</p>}
         {showBid && <Button
           type="button"
