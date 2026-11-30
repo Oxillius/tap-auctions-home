@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ChevronDown, Search, SlidersHorizontal } from "lucide-react";
+import { ChevronDown, ChevronLeft, Search, SlidersHorizontal, X } from "lucide-react";
 import { statusOf, type Auction, type AuctionStatus } from "../../lib/bidding";
 import { useAuctions } from "./AuctionStore";
 import { AuctionCard } from "./AuctionCard";
@@ -33,31 +33,57 @@ export function BrowseScreen() {
   return (
     <div className="mx-auto flex min-h-dvh max-w-md flex-col bg-background">
       <header className="sticky top-0 z-10 mb-3 bg-background/95 px-4 pb-2.5 pt-[max(env(safe-area-inset-top),0.75rem)] backdrop-blur">
-        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
-          <h1 className="truncate font-display text-3xl font-semibold tracking-tight text-foreground">Browse</h1>
-          <div className="flex shrink-0 gap-2">
-            <IconBtn label="Search" active={showSearch} onClick={() => setShowSearch((v) => !v)}>
-              <Search className="size-4" strokeWidth={2} aria-hidden />
+        {showSearch ? (
+          <div className="flex items-center gap-2">
+            <IconBtn
+              label="Close search"
+              onClick={() => {
+                setShowSearch(false);
+                setQuery("");
+              }}
+            >
+              <ChevronLeft className="size-4" strokeWidth={2} aria-hidden />
             </IconBtn>
+            <label className="flex h-9 min-w-0 flex-1 items-center gap-2.5 rounded-full border-2 border-ink bg-card px-3.5 focus-within:ring-2 focus-within:ring-ring">
+              <Search className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+              <input
+                type="text"
+                inputMode="search"
+                autoFocus
+                spellCheck={false}
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search gift cards"
+                aria-label="Search gift cards"
+                className="w-full min-w-0 bg-transparent text-base text-foreground outline-hidden placeholder:text-muted-foreground"
+              />
+              {query && (
+                <button
+                  type="button"
+                  aria-label="Clear search"
+                  onClick={() => setQuery("")}
+                  className="grid size-5 shrink-0 place-items-center rounded-full bg-muted-foreground text-background"
+                >
+                  <X className="size-3" strokeWidth={2.5} aria-hidden />
+                </button>
+              )}
+            </label>
             <IconBtn label="Filters" active={showFilters} onClick={() => setShowFilters((v) => !v)}>
               <SlidersHorizontal className="size-4" strokeWidth={2} aria-hidden />
             </IconBtn>
           </div>
-        </div>
-
-        {showSearch && (
-          <label className="mt-3 flex items-center gap-2.5 rounded-2xl border border-border bg-card px-3.5 py-2.5 focus-within:ring-2 focus-within:ring-ring">
-            <Search className="size-4 shrink-0 text-muted-foreground" aria-hidden />
-            <input
-              type="search"
-              autoFocus
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search gift cards"
-              aria-label="Search gift cards"
-              className="w-full min-w-0 bg-transparent text-base text-foreground outline-hidden placeholder:text-muted-foreground"
-            />
-          </label>
+        ) : (
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
+            <h1 className="truncate font-display text-3xl font-semibold tracking-tight text-foreground">Browse</h1>
+            <div className="flex shrink-0 gap-2">
+              <IconBtn label="Search" active={showSearch} onClick={() => setShowSearch((v) => !v)}>
+                <Search className="size-4" strokeWidth={2} aria-hidden />
+              </IconBtn>
+              <IconBtn label="Filters" active={showFilters} onClick={() => setShowFilters((v) => !v)}>
+                <SlidersHorizontal className="size-4" strokeWidth={2} aria-hidden />
+              </IconBtn>
+            </div>
+          </div>
         )}
 
         <div className="relative mt-3">
@@ -155,7 +181,7 @@ function IconBtn({
   children,
 }: {
   label: string;
-  active: boolean;
+  active?: boolean;
   onClick: () => void;
   children: React.ReactNode;
 }) {
